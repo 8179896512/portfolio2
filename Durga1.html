@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Durga | Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f9f9f9;
+      color: #222;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    body.dark {
+      background: #121212;
+      color: #ffffff;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    body.dark header {
+      background: #1e1e1e;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: inherit;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #0077ff;
+    }
+
+    #themeToggle {
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 4rem 2rem;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero {
+      min-height: 90vh;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+    }
+
+    .hero h3 {
+      margin: 1rem 0;
+      color: #0077ff;
+    }
+
+    .facts {
+      margin-top: 1rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .facts span {
+      background: #eaeaea;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+
+    body.dark .facts span {
+      background: #333333;
+    }
+
+    .hero img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 50%;
+      justify-self: center;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .skill {
+      background: #eaeaea;
+      padding: 1rem;
+      text-align: center;
+      border-radius: 12px;
+      transition: transform 0.3s;
+    }
+
+    .skill:hover {
+      transform: translateY(-5px);
+    }
+
+    body.dark .skill {
+      background: #2a2a2a;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.4s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.08);
+    }
+
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    #lightbox img {
+      max-width: 80%;
+      border-radius: 12px;
+    }
+
+    .contact p {
+      margin-top: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <h2>Durga</h2>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <span id="themeToggle">🌙</span>
+  </nav>
+</header>
+
+<section id="about" class="hero visible">
+  <div>
+    <h1>Hi, I’m Durga 👋</h1>
+    <h3>UI Designer & Frontend Developer</h3>
+    <p>
+      I design clean, interactive, and visually engaging digital experiences
+      with a strong focus on motion and usability.
+    </p>
+
+    <div class="facts">
+      <span>🌐 English, Hindi</span>
+      <span>💼 Student Designer</span>
+      <span>🎨 Motion & UI</span>
+    </div>
+  </div>
+
+  <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde" alt="Profile Image">
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill">HTML</div>
+    <div class="skill">CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">UI / UX</div>
+    <div class="skill">Motion Design</div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" alt="Gallery Image" onclick="openLightbox(this)">
+    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085" alt="Gallery Image" onclick="openLightbox(this)">
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475" alt="Gallery Image" onclick="openLightbox(this)">
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact</h2>
+  <p>Email: durga@email.com</p>
+  <p>LinkedIn | GitHub | Portfolio</p>
+</section>
+
+<footer>
+  © 2026 Durga — Built with HTML, CSS & JavaScript
+</footer>
+
+<div id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" alt="Expanded Image">
+</div>
+
+<script>
+  function openLightbox(img) {
+    var lightbox = document.getElementById("lightbox");
+    var lightboxImg = document.getElementById("lightboxImg");
+    lightbox.style.display = "flex";
+    lightboxImg.src = img.src;
+  }
+
+  function closeLightbox() {
+    document.getElementById("lightbox").style.display = "none";
+  }
+
+  document.getElementById("themeToggle").addEventListener("click", function () {
+    document.body.classList.toggle("dark");
+  });
+
+  if ("IntersectionObserver" in window) {
+    var sections = document.querySelectorAll("section");
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    });
+
+    sections.forEach(function (section) {
+      observer.observe(section);
+    });
+  } else {
+    var sectionsFallback = document.querySelectorAll("section");
+    sectionsFallback.forEach(function (section) {
+      section.classList.add("visible");
+    });
+  }
+</script>
+
+</body>
+</html>
